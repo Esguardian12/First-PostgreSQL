@@ -5,11 +5,25 @@ async function getAllUsernames() {
     return rows;
 }
 
+async function searchUsernames(search) {
+    const { rows } = await pool.query(
+        "SELECT * FROM usernames WHERE username ILIKE $1",
+        [`%${search}`]
+    );
+    return rows;
+}
+
 async function insertUsername(username) {
     await pool.query("INSERT INTO usernames (username) VALUES ($1)", [username]);
 }
 
+async function deleteAllUsername() {
+    await pool.query("DELETE FROM usernames");
+}
+
 module.exports = {
     getAllUsernames,
-    insertUsername
+    searchUsernames,
+    insertUsername,
+    deleteAllUsername,
 };

@@ -15,3 +15,12 @@ exports.usernameCreatePost = async (req, res) => {
     await db.insertUsernames(username);
     res.redirect("/");
 };
+
+exports.usernameDeleteGet = (req, res) => {
+    res.render("delete");
+}
+
+exports.usernameDeletePost = async (req, res) => {
+    await db.deleteAllUsernames();
+    res.redirect("/");
+};
